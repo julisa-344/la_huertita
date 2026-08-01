@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AddToCartButton from '../../components/cart/AddToCartButton';
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+if (!product) {
+  return Astro.redirect('/404');
+}
+---
+
+<Layout title={product.name} description={product.description}>
+  <section class="mx-auto max-w-4xl px-4 py-10">
+    <a href="/" class="text-sm text-stone-500 hover:underline"
+      >&larr; Volver al catálogo</a
+    >
+
+    <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+      <img
+        src={product.image}
+        alt={product.name}
+        class="w-full rounded-lg border border-stone-200 object-cover"
+      />
+
+      <div>
+        <h1 class="text-2xl font-semibold text-stone-900">{product.name}</h1>
+        <p class="mt-3 text-stone-600">{product.description}</p>
+        <p class="mt-4 text-xl font-semibold text-green-800">
+          S/ {product.price.toFixed(2)}
+        </p>
+
+        <div class="mt-6">
+          <AddToCartButton client:load product={product} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
