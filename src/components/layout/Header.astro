@@ -2,9 +2,24 @@
 import CartWidget from '../cart/CartWidget';
 ---
 
-<header class="border-b border-stone-200 bg-white">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-    <a href="/" class="text-xl font-semibold text-green-800">La Huertita</a>
+<header
+  class="sticky top-0 z-30 border-b border-olive/10 bg-cream/90 backdrop-blur"
+>
+  <div
+    class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6"
+  >
+    <a href="/" class="font-display text-2xl text-olive">La Huertita</a>
+
+    <nav class="hidden items-center gap-8 text-sm font-medium text-ink sm:flex">
+      <a href="/" class="transition hover:text-terracotta">Inicio</a>
+      <a href="/#productos" class="transition hover:text-terracotta"
+        >Productos</a
+      >
+      <a href="/#nosotros" class="transition hover:text-terracotta"
+        >Nosotros</a
+      >
+    </nav>
+
     <CartWidget client:load />
   </div>
 </header>

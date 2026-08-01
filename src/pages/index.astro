@@ -1,17 +1,203 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/product/ProductCard.astro';
+import Sprig from '../components/icons/Sprig.astro';
+import Garlic from '../components/icons/Garlic.astro';
+import Mortar from '../components/icons/Mortar.astro';
+import Herb from '../components/icons/Herb.astro';
+import Chili from '../components/icons/Chili.astro';
+import LeafDivider from '../components/icons/LeafDivider.astro';
 import { products } from '../data/products';
+
+const categories = [
+  {
+    key: 'sazonadores',
+    title: 'Sazonadores',
+    description:
+      'Ingredientes deshidratados y molidos en pequeños lotes, pensados para realzar el sabor de tus platos sin perder su origen natural.',
+    Icon: Garlic,
+  },
+  {
+    key: 'combos',
+    title: 'Combos',
+    description:
+      'Selecciones pensadas para ocasiones especiales, para que tengas a mano todo lo que necesitas en tu cocina.',
+    Icon: Mortar,
+  },
+];
+
+const features = [
+  {
+    title: 'Ingredientes naturales',
+    description: 'Sin colorantes ni saborizantes artificiales.',
+    Icon: Herb,
+  },
+  {
+    title: 'Preparación artesanal',
+    description: 'Lotes pequeños, cuidados de principio a fin.',
+    Icon: Mortar,
+  },
+  {
+    title: 'Pedidos por WhatsApp',
+    description: 'Arma tu carrito y coordina tu pedido directo con nosotros.',
+    Icon: Chili,
+  },
+  {
+    title: 'Hecho en Perú',
+    description: 'Sabor de huerta peruana en cada frasco.',
+    Icon: Garlic,
+  },
+];
 ---
 
 <Layout title="Inicio">
-  <section class="mx-auto max-w-6xl px-4 py-10">
-    <h1 class="text-3xl font-semibold text-stone-900">Sazonadores orgánicos</h1>
-    <p class="mt-2 text-stone-500">
-      Hechos con ingredientes naturales. Arma tu pedido y ciérralo por WhatsApp.
+  <!-- Hero -->
+  <section
+    class="bg-grain relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-olive via-olive to-terracotta-dark px-4 text-center text-cream"
+  >
+    <Sprig class="absolute top-6 left-4 hidden h-32 w-32 text-cream/20 sm:block md:h-40 md:w-40" />
+    <Sprig class="absolute top-6 right-4 hidden h-32 w-32 rotate-12 scale-x-[-1] text-cream/20 sm:block md:h-40 md:w-40" />
+
+    <p class="text-xs font-semibold tracking-[0.3em] text-mustard uppercase">
+      Sazonadores orgánicos
+    </p>
+    <h1 class="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
+      De la huerta a tu cocina
+    </h1>
+    <p class="mt-5 max-w-xl text-cream/80">
+      Sazonadores hechos con ingredientes naturales, pensados para resaltar el
+      sabor de lo que cocinas todos los días.
     </p>
 
-    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#productos"
+        class="rounded-full bg-terracotta px-6 py-3 text-sm font-medium text-cream transition hover:bg-terracotta-dark"
+      >
+        Ver productos
+      </a>
+      <a
+        href="#nosotros"
+        class="rounded-full border border-cream/40 px-6 py-3 text-sm font-medium text-cream transition hover:bg-cream/10"
+      >
+        Nuestra historia
+      </a>
+    </div>
+
+    <a
+      href="#productos"
+      aria-label="Ir a productos"
+      class="absolute bottom-8 text-cream/60 transition hover:text-cream"
+    >
+      <svg class="h-6 w-6 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 4v16M6 14l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- Franja de confianza -->
+  <section class="border-y border-olive/10 bg-cream-dark py-4">
+    <p class="mx-auto max-w-4xl px-4 text-center text-xs font-medium tracking-wide text-ink/60 sm:text-sm">
+      100% natural &nbsp;·&nbsp; Sin conservantes &nbsp;·&nbsp; Hecho en Perú
+      &nbsp;·&nbsp; Pedidos por WhatsApp
+    </p>
+  </section>
+
+  <!-- Statement de marca -->
+  <section id="nosotros" class="bg-grain bg-olive-dark px-4 py-20 text-cream">
+    <div class="mx-auto max-w-2xl text-center">
+      <div class="divider-leaf">
+        <LeafDivider class="h-5 w-5" />
+      </div>
+      <p class="mt-6 font-display text-2xl leading-snug sm:text-3xl">
+        Creemos que sazonar bien empieza por elegir ingredientes de verdad.
+        Por eso cuidamos cada lote como si fuera para nuestra propia mesa.
+      </p>
+      <a
+        href="#productos"
+        class="mt-8 inline-block rounded-full border border-cream/40 px-6 py-2.5 text-sm font-medium transition hover:bg-cream/10"
+      >
+        Conócenos más
+      </a>
+    </div>
+  </section>
+
+  <!-- Showcase de categorías -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="flex flex-col gap-16">
+      {
+        categories.map((category, index) => (
+          <div
+            class:list={[
+              'flex flex-col items-center gap-10 md:flex-row',
+              index % 2 === 1 && 'md:flex-row-reverse',
+            ]}
+          >
+            <div class="flex aspect-4/3 w-full flex-1 items-center justify-center rounded-2xl bg-gradient-to-br from-cream-dark to-mustard/30">
+              <category.Icon class="h-24 w-24 text-olive" />
+            </div>
+            <div class="flex-1">
+              <span class="text-xs font-semibold tracking-widest text-terracotta uppercase">
+                Categoría
+              </span>
+              <h2 class="mt-2 font-display text-3xl text-ink">
+                {category.title}
+              </h2>
+              <p class="mt-4 leading-relaxed text-ink/70">
+                {category.description}
+              </p>
+              <a
+                href="#productos"
+                class="mt-5 inline-block text-sm font-medium text-olive underline decoration-terracotta decoration-2 underline-offset-4 hover:text-terracotta"
+              >
+                Ver {category.title.toLowerCase()} &rarr;
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Por qué elegirnos -->
+  <section class="bg-cream-dark px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-6xl">
+      <h2 class="text-center font-display text-3xl text-ink">
+        Por qué elegirnos
+      </h2>
+      <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          features.map((feature) => (
+            <div class="flex flex-col items-center gap-3 text-center">
+              <feature.Icon class="h-9 w-9 text-terracotta" />
+              <p class="font-display text-lg text-ink">{feature.title}</p>
+              <p class="text-sm text-ink/60">{feature.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisor decorativo -->
+  <div class="flex justify-center gap-6 bg-cream py-10 text-olive/30">
+    <LeafDivider class="h-6 w-6" />
+    <LeafDivider class="h-6 w-6 scale-x-[-1]" />
+    <LeafDivider class="h-6 w-6" />
+    <LeafDivider class="h-6 w-6 scale-x-[-1]" />
+    <LeafDivider class="h-6 w-6" />
+  </div>
+
+  <!-- Productos -->
+  <section id="productos" class="mx-auto max-w-6xl px-4 py-10 pb-24 sm:px-6">
+    <h2 class="text-center font-display text-3xl text-ink">
+      Nuestros productos
+    </h2>
+    <p class="mx-auto mt-3 max-w-md text-center text-ink/60">
+      Arma tu pedido y ciérralo por WhatsApp.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => <ProductCard product={product} />)}
     </div>
   </section>

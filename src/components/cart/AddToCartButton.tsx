@@ -17,7 +17,7 @@ export default function AddToCartButton({ product }: Props) {
         })
       }
       disabled={!product.inStock}
-      className="rounded-md bg-green-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-900 disabled:cursor-not-allowed disabled:bg-stone-300"
+      className="rounded-full bg-terracotta px-4 py-1.5 text-sm font-medium text-cream transition hover:bg-terracotta-dark disabled:cursor-not-allowed disabled:bg-ink/20"
     >
       {product.inStock ? 'Agregar' : 'Agotado'}
     </button>

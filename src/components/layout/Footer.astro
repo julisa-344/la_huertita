@@ -1,5 +1,73 @@
-<footer class="border-t border-stone-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-stone-500">
-    <p>&copy; {new Date().getFullYear()} La Huertita. Sazonadores orgánicos.</p>
+---
+import WhatsApp from '../icons/WhatsApp.astro';
+import Instagram from '../icons/Instagram.astro';
+import Facebook from '../icons/Facebook.astro';
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '';
+const whatsappHref = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Quisiera hacer una consulta sobre sus sazonadores.')}`
+  : '#';
+---
+
+<footer class="bg-grain bg-olive-dark text-cream/90">
+  <div
+    class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3"
+  >
+    <div>
+      <p class="font-display text-2xl text-cream">La Huertita</p>
+      <p class="mt-3 max-w-xs text-sm text-cream/70">
+        Sazonadores hechos con ingredientes naturales, de la huerta directo a
+        tu cocina.
+      </p>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold tracking-widest text-mustard uppercase">
+        Enlaces
+      </p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="/#productos" class="hover:text-cream">Productos</a></li>
+        <li><a href="/#nosotros" class="hover:text-cream">Nosotros</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold tracking-widest text-mustard uppercase">
+        Contacto
+      </p>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-flex items-center gap-2 rounded-full bg-terracotta px-4 py-2 text-sm font-medium text-cream transition hover:bg-terracotta-dark"
+      >
+        <WhatsApp class="h-4 w-4" />
+        Escríbenos por WhatsApp
+      </a>
+
+      <!-- Reemplazar '#' por las URLs reales de las redes de La Huertita -->
+      <div class="mt-5 flex gap-4">
+        <a
+          href="#"
+          aria-label="Instagram"
+          class="text-cream/70 transition hover:text-cream"
+        >
+          <Instagram class="h-5 w-5" />
+        </a>
+        <a
+          href="#"
+          aria-label="Facebook"
+          class="text-cream/70 transition hover:text-cream"
+        >
+          <Facebook class="h-5 w-5" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/10">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-cream/50 sm:px-6">
+      &copy; {new Date().getFullYear()} La Huertita. Sazonadores orgánicos.
+    </p>
   </div>
 </footer>

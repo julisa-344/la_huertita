@@ -1,6 +1,7 @@
 ---
 import type { Product } from '../../types/product';
 import AddToCartButton from '../cart/AddToCartButton';
+import ProductVisual from './ProductVisual.astro';
 
 interface Props {
   product: Product;
@@ -10,26 +11,21 @@ const { product } = Astro.props;
 ---
 
 <article
-  class="flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white"
+  class="flex flex-col overflow-hidden rounded-2xl border border-olive/10 bg-white/60 p-3 shadow-sm transition hover:shadow-md"
 >
   <a href={`/producto/${product.slug}`}>
-    <img
-      src={product.image}
-      alt={product.name}
-      class="h-48 w-full object-cover"
-      loading="lazy"
-    />
+    <ProductVisual product={product} />
   </a>
-  <div class="flex flex-1 flex-col gap-2 p-4">
+  <div class="flex flex-1 flex-col gap-2 px-1 pt-4 pb-1">
     <a
       href={`/producto/${product.slug}`}
-      class="font-medium text-stone-900 hover:underline"
+      class="font-display text-lg text-ink hover:text-terracotta"
     >
       {product.name}
     </a>
-    <p class="text-sm text-stone-500">{product.description}</p>
-    <div class="mt-auto flex items-center justify-between pt-2">
-      <span class="font-semibold text-green-800"
+    <p class="text-sm text-ink/60">{product.description}</p>
+    <div class="mt-auto flex items-center justify-between pt-3">
+      <span class="font-display text-lg text-olive"
         >S/ {product.price.toFixed(2)}</span
       >
       <AddToCartButton client:visible product={product} />

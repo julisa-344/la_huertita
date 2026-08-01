@@ -20,21 +20,21 @@ export default function CartWidget() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="relative rounded-md p-2 hover:bg-stone-100"
+        className="relative rounded-full p-2 text-ink hover:bg-olive/10"
         aria-label="Carrito de compras"
       >
         🛒
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 rounded-full bg-green-800 px-1.5 text-xs text-white">
+          <span className="absolute -top-1 -right-1 rounded-full bg-terracotta px-1.5 text-xs text-cream">
             {count}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-10 mt-2 w-80 rounded-lg border border-stone-200 bg-white p-4 shadow-lg">
+        <div className="absolute right-0 z-10 mt-2 w-80 rounded-2xl border border-olive/10 bg-cream p-4 shadow-lg">
           {items.length === 0 ? (
-            <p className="text-sm text-stone-500">Tu carrito está vacío.</p>
+            <p className="text-sm text-ink/60">Tu carrito está vacío.</p>
           ) : (
             <>
               <ul className="flex flex-col gap-3">
@@ -44,8 +44,8 @@ export default function CartWidget() {
                     className="flex items-center justify-between gap-2 text-sm"
                   >
                     <div>
-                      <p className="font-medium">{item.name}</p>
-                      <p className="text-stone-500">
+                      <p className="font-medium text-ink">{item.name}</p>
+                      <p className="text-ink/60">
                         S/ {item.price.toFixed(2)}
                       </p>
                     </div>
@@ -57,12 +57,12 @@ export default function CartWidget() {
                         onChange={(e) =>
                           updateQuantity(item.slug, Number(e.target.value))
                         }
-                        className="w-14 rounded border border-stone-300 px-1 py-0.5"
+                        className="w-14 rounded border border-olive/20 bg-white px-1 py-0.5 text-ink"
                       />
                       <button
                         type="button"
                         onClick={() => removeFromCart(item.slug)}
-                        className="text-stone-400 hover:text-red-600"
+                        className="text-ink/40 hover:text-terracotta-dark"
                         aria-label={`Quitar ${item.name}`}
                       >
                         ✕
@@ -71,7 +71,7 @@ export default function CartWidget() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex items-center justify-between border-t border-stone-200 pt-3 text-sm font-medium">
+              <div className="mt-4 flex items-center justify-between border-t border-olive/10 pt-3 text-sm font-medium text-ink">
                 <span>Total</span>
                 <span>S/ {total.toFixed(2)}</span>
               </div>
@@ -79,7 +79,7 @@ export default function CartWidget() {
                 href={buildWhatsAppOrderLink(items)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 block rounded-md bg-green-800 px-3 py-2 text-center text-sm font-medium text-white hover:bg-green-900"
+                className="mt-3 block rounded-full bg-terracotta px-3 py-2 text-center text-sm font-medium text-cream transition hover:bg-terracotta-dark"
               >
                 Pedir por WhatsApp
               </a>
